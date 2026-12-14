@@ -13,9 +13,8 @@ Date,Index,Strategy,Net P&L,Costs,Capital Used
 2026-10-13,BANKNIFTY,trend_scalp_nw (EMA5/21) [5m],-177.91,36.16,1199.25
 2026-12-08,BANKNIFTY,trend_scalp_nw (EMA5/21) [5m],-285.84,58.14,1926.0
 2026-12-08,BANKNIFTY,trend_scalp_nw (EMA5/21) [5m],-286.45,58.15,1931.1
-2025-12-30,FINNIFTY,trend_scalp_nw (EMA5/26) [5m],-343.11,69.51,2313.6
-2026-01-27,FINNIFTY,trend_scalp_nw (EMA5/26) [5m],-287.01,58.21,1934.4
-2026-02-24,FINNIFTY,trend_scalp_nw (EMA5/26) [5m],-205.29,41.69,1382.8
-2026-06-23,FINNIFTY,trend_scalp_nw (EMA5/26) [5m],-255.29,52.09,1719.2
-2026-07-28,FINNIFTY,trend_scalp_nw (EMA5/26) [5m],-255.7,52.1,1723.2
-2026-09-08,FINNIFTY,trend_scalp_nw (EMA5/26) [5m],-231.31,47.31,1557.2
+2025-12-16,FINNIFTY,trend_scalp_nw (EMA9/26) [5m],-204.48,41.68,1377.6
+2026-01-27,FINNIFTY,trend_scalp_nw (EMA9/26) [5m],-287.01,58.21,1934.4
+2026-04-07,FINNIFTY,trend_scalp_nw (EMA9/26) [5m],236.98,51.82,1466.0
+2026-09-08,FINNIFTY,trend_scalp_nw (EMA9/26) [5m],-231.31,47.31,1557.2
+2026-10-27,FINNIFTY,trend_scalp_nw (EMA9/26) [5m],-306.93,62.13,2070.4
