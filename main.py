@@ -37,6 +37,7 @@ from strategies.opening_range_breakout import OpeningRangeBreakout
 from strategies.trend_pullback import TrendPullback
 from strategies.mean_reversion import MeanReversion
 from strategies.trend_scalp_nw import TrendScalpNW
+from strategies.trend_scalp_nw_daily import TrendScalpNWDaily
 from strategies.smc_zone_entry import SMCZoneEntry
 from strategies.composite import CompositeAnd
 from strategies.rsi_adx_nw import RsiAdxNW
@@ -110,6 +111,8 @@ def build_strategy_set(timeframe_min: int = None):
         strategies.append(MeanReversion())
     if config.ENABLED_STRATEGIES.get("trend_scalp_nw"):
         strategies.append(TrendScalpNW())
+    if config.ENABLED_STRATEGIES.get("trend_scalp_nw_daily"):
+        strategies.append(TrendScalpNWDaily())
     if config.ENABLED_STRATEGIES.get("smc_zone_entry"):
         if timeframe_min is None or timeframe_min >= config.SMC_MIN_TIMEFRAME_MIN:
             strategies.append(SMCZoneEntry())
@@ -172,6 +175,7 @@ def run_backtest_mode(timeframe_arg: str = None, index_arg: str = None, send_tel
         (lambda: [TrendPullback()], "trend_pullback"),
         (lambda: [MeanReversion()], "mean_reversion"),
         (lambda: [TrendScalpNW()], "trend_scalp_nw"),
+        (lambda: [TrendScalpNWDaily()], "trend_scalp_nw_daily"),
         (lambda: [SMCZoneEntry()], "smc_zone_entry"),
         (lambda: [CompositeAnd([TrendPullback(), VwapEmaMomentum()], name="combo_trend_vwap")], "combo_trend_vwap"),
         (lambda: [RsiAdxNW()], "rsi_adx_nw"),

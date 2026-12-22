@@ -137,6 +137,8 @@ class PaperTradingEngine:
             # strategy if the current regime doesn't match its market_type/speed.
             if not regime.strategy_allowed(strat):
                 continue
+            if self.risk_state.strategy_cap_reached(strat):
+                continue
 
             sig = strat.generate_signal(df, i)
             if sig is None:
@@ -184,6 +186,7 @@ class PaperTradingEngine:
         from costs.model import apply_slippage
         fill = apply_slippage(contract.ltp, "BUY", sizing.quantity)
 
+        self.risk_state.note_entry(strat.name)
         trade_uid = str(uuid.uuid4())[:8]
         self.open_position = {
             "trade_uid": trade_uid,

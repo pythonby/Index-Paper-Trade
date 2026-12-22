@@ -23,6 +23,14 @@ class DailyRiskState:
     consecutive_losses: int = 0
     trading_halted: bool = False
     halt_reason: Optional[str] = None
+    strategy_trades: dict = field(default_factory=dict)   # per-strategy entries taken today
+
+    def strategy_cap_reached(self, strat) -> bool:
+        cap = getattr(strat, 'max_trades_per_day', None)
+        return cap is not None and self.strategy_trades.get(strat.name, 0) >= cap
+
+    def note_entry(self, strat_name: str):
+        self.strategy_trades[strat_name] = self.strategy_trades.get(strat_name, 0) + 1
 
     def register_trade_result(self, net_pnl: float):
         self.realized_pnl_today += net_pnl

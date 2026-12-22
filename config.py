@@ -116,6 +116,7 @@ ENABLED_STRATEGIES = {
     "trend_pullback": True,
     "mean_reversion": True,       # Strategy D -- sideways/range-bound markets only
     "trend_scalp_nw": True,       # Strategy E -- trend-only scalping using Nadaraya-Watson zones
+    "trend_scalp_nw_daily": True, # Strategy E2 -- relaxed trend_scalp_nw, max 2 trades/day (experiment)
     "smc_zone_entry": True,       # Strategy F -- SMC order blocks + fair value gaps
     "combo_trend_vwap": True,     # Combo 1: Trend Pullback + VWAP Momentum (must both agree)
     "rsi_adx_nw": True,           # Combo 4: RSI+ADX (trending) / Nadaraya-Watson zone (sideways)

@@ -268,6 +268,8 @@ def run_backtest(df: pd.DataFrame, index_name: str, strategies: list,
             # gets a chance to fire during a sideways/low-volatility bar.
             if not regime.strategy_allowed(strat):
                 continue
+            if risk_state.strategy_cap_reached(strat):
+                continue
 
             sig = strat.generate_signal(df, i)
             if sig is None:
@@ -319,6 +321,7 @@ def run_backtest(df: pd.DataFrame, index_name: str, strategies: list,
                 continue
 
             entry_fill_price = contract.ltp  # slippage applied at exit-time cost calc via net_pnl()
+            risk_state.note_entry(strat.name)
             open_position = OpenPosition(
                 trade_uid=str(uuid.uuid4())[:8],
                 strategy=strat.name,
